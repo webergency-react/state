@@ -1,0 +1,26 @@
+{
+  "include": ["src/**/*"],
+  "exclude":["node_modules"],
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "declaration": true,
+    "declarationDir": "dist",
+    "resolveJsonModule": true,
+    "esModuleInterop": true,  
+    "forceConsistentCasingInFileNames": true,     
+    "strict": true,                               
+    "skipLibCheck": true,                         
+    "lib": ["esnext", "dom"],
+    "module": "Node16",
+    "target": "esnext",
+    "moduleResolution": "Node16",
+    "declarationMap": true,
+    "allowSyntheticDefaultImports": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "pretty": true,
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "@webergency-react/state",
+  "version": "0.0.1",
+  "description": "",
+  "author": "radixxko",
+  "license": "MIT",
+  "main": "dist/state.js",
+  "module": "dist/esm/state.js",
+  "types": "dist/state.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/state.d.ts",
+        "default": "./dist/esm/state.js"
+      },
+      "require": {
+        "types": "./dist/state.d.ts",
+        "default": "./dist/state.js"
+      }
+    }
+  },
+  "sideEffects": false,
+  "files": [ "dist/**/*" ],
+  "scripts": {
+    "clean": "rm -rf dist package-lock.json node_modules && npm i",
+    "build": "npm run clean && tsc && tsc -p tsconfig.esm.json && echo '{\"type\":\"module\"}' > dist/esm/package.json",
+    "version": "git pull && npm run build && npm publish && npm run commit && git push",
+    "commit": "node -e \"const version = require('./package.json').version.trim(); require('child_process').execSync('git add . && git commit -m \\\"Version ' + version + '\\\"');\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webergency-react/state.git"
+  },
+  "dependencies": {
+    "@webergency-utils/object-hash": "^0.0.1"
+  },
+  "peerDependencies": {
+    "react": "*"
+  },
+  "devDependencies": {
+    "react": "19.1.0",
+    "@types/react": "^19.1.8",
+    "typescript": "^6.0.3"
+  }
+}
